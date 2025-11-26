@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart - QuickMeds</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- AOS Animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">QuickMeds 💊</div>
+    <nav class="nav-links">
+      <a href="index.html#hero">Home</a>
+      <a href="index.html#search">Medicines</a>
+      <a href="index.html#order">Order</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+    <div class="cart-indicator" id="cartCount">🛒 0</div>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="section" data-aos="fade-up">
+    <h2>Your Cart</h2>
+    <p>Review your medicines before placing the order.</p>
+
+    <div id="cartContainer" class="cart-container"></div>
+
+    <div id="cartActions" class="cart-actions" style="display:none;">
+      <button onclick="clearCart()" class="btn-clear">
+        🗑 Clear Cart
+      </button>
+
+      <div class="cart-checkout">
+        <button onclick="checkoutCart('whatsapp')">
+          📲 Checkout via WhatsApp
+        </button>
+        <button class="btn-outline" onclick="checkoutCart('email')">
+          📧 Checkout via Email
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="year"></span> QuickMeds. Cart view only, final confirmation via WhatsApp/Email.</p>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    AOS.init({
+      duration: 700,
+      once: true,
+      offset: 60
+    });
+  </script>
+</body>
+</html>

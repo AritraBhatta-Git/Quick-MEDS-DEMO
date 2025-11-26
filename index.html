@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuickMeds - Fast Medicine Delivery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA Manifest (optional) -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- AOS Animations CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Lottie Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.10.2/lottie.min.js"></script>
+
+  <!-- Fuse.js for fuzzy smart search -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+
+  <!-- Tesseract.js for OCR scanner -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">QuickMeds 💊</div>
+
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#search">Medicines</a>
+      <a href="#categories">Categories</a>
+      <a href="#ai-assist">AI Assist</a>
+      <a href="#scan">Scan</a>
+      <a href="#order">Order</a>
+      <a href="cart.html">Cart</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+    <div class="cart-indicator" id="cartCount">🛒 0</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="section-hero" data-aos="fade-up">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1>Fast & Reliable Medicine Delivery</h1>
+        <p>Order essential medicines via WhatsApp or Email. No app, no login — just quick help. 🚚</p>
+        <div class="hero-buttons">
+          <button onclick="scrollToSection('search')">Search Medicines</button>
+          <button class="btn-outline" onclick="scrollToSection('order')">Place Order</button>
+        </div>
+      </div>
+
+      <div class="hero-animation">
+        <div id="lottie-hero"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section id="search" class="section" data-aos="fade-up">
+    <h2>Search Medicines</h2>
+    <p>Type a medicine name and get instant suggestions. Tap Buy Now or add to cart.</p>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search medicines like Paracetamol, Ibuprofen..."
+        onkeyup="handleSearch(this.value)"
+      />
+      <button type="button" id="micBtn" class="mic-btn" onclick="startVoiceSearch()">🎤</button>
+    </div>
+
+    <div id="results" class="results-list"></div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="section" data-aos="fade-up">
+    <h2>Browse by Categories</h2>
+    <p>Select a category to instantly filter medicines.</p>
+
+    <div class="category-grid">
+      <div class="category-card" onclick="filterCategory('Analgesics & Antipyretics')">
+        <div class="cat-icon">💊</div>
+        <p>Pain & Fever</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Antibiotics')">
+        <div class="cat-icon">🧪</div>
+        <p>Antibiotics</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Antiallergic')">
+        <div class="cat-icon">🤧</div>
+        <p>Allergy Relief</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Chronic Disease')">
+        <div class="cat-icon">❤️</div>
+        <p>Heart / BP</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Diabetes')">
+        <div class="cat-icon">🍬</div>
+        <p>Diabetes</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Gastrointestinal')">
+        <div class="cat-icon">🍃</div>
+        <p>Gastro</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Vitamins & Supplements')">
+        <div class="cat-icon">🧬</div>
+        <p>Vitamins</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Respiratory')">
+        <div class="cat-icon">🫁</div>
+        <p>Respiratory</p>
+      </div>
+
+      <div class="category-card" onclick="filterCategory('Dermatological')">
+        <div class="cat-icon">🧴</div>
+        <p>Skin Care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Assist Section -->
+  <section id="ai-assist" class="section" data-aos="fade-up">
+    <h2>AI Assist (Demo)</h2>
+    <p>
+      Use these tools for quick guidance and drafting messages.  
+      <strong>This is not medical advice. Always consult a doctor.</strong>
+    </p>
+
+    <div class="ai-grid">
+
+      <!-- Symptom checker -->
+      <div class="ai-card">
+        <h3>AI Symptom Checker</h3>
+        <p class="ai-subtext">
+          Select your symptoms and we’ll suggest medicine <strong>categories</strong> to ask your doctor/pharmacist about.
+        </p>
+
+        <div class="symptom-grid">
+          <label><input type="checkbox" value="fever" /> Fever / High temperature</label>
+          <label><input type="checkbox" value="headache" /> Headache / Body pain</label>
+          <label><input type="checkbox" value="cold" /> Cold / Runny nose</label>
+          <label><input type="checkbox" value="cough" /> Cough / Chest congestion</label>
+          <label><input type="checkbox" value="acidity" /> Acidity / Burning chest</label>
+          <label><input type="checkbox" value="loose-motion" /> Loose motion / Dehydration</label>
+          <label><input type="checkbox" value="skin-rash" /> Minor skin rash / itching</label>
+        </div>
+
+        <button type="button" class="ai-btn" onclick="runSymptomChecker()">🔍 Suggest Categories</button>
+        <pre id="symptomResult" class="ai-result"></pre>
+      </div>
+
+      <!-- AI Q&A demo -->
+      <div class="ai-card">
+        <h3>AI Medicine Helper (Demo)</h3>
+        <p class="ai-subtext">
+          Ask a general question about a medicine or symptom. This answer is only informational.
+        </p>
+        <textarea
+          id="aiQuestion"
+          rows="3"
+          placeholder="Example: 'What is Paracetamol generally used for?'"
+        ></textarea>
+        <button type="button" class="ai-btn" onclick="askAIAssistant()">💡 Ask AI (Demo)</button>
+        <pre id="aiAnswer" class="ai-result"></pre>
+      </div>
+
+      <!-- Order summary helper -->
+      <div class="ai-card">
+        <h3>AI Order Summary Helper</h3>
+        <p class="ai-subtext">
+          Generates a neat order message based on your medicines, ready to send via WhatsApp or Email.
+        </p>
+        <button type="button" class="ai-btn" onclick="generateOrderSummary()">🧾 Build Order Summary</button>
+        <pre id="orderSummaryPreview" class="ai-result"></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scan Section (OCR) -->
+  <section id="scan" class="section" data-aos="fade-up">
+    <h2>Scan Medicine Strip (OCR)</h2>
+    <p>Upload a photo of a medicine strip/label to detect the name and auto-search.</p>
+
+    <input type="file" id="scanInput" accept="image/*" onchange="scanMedicineImage(event)" />
+    <p class="scan-hint">Tip: Use a clear, close photo of the printed medicine name.</p>
+    <div id="scanStatus" class="scan-status"></div>
+  </section>
+
+  <!-- Order Form Section -->
+  <section id="order" class="section" data-aos="fade-up">
+    <h2>Place Full Order</h2>
+    <p>Fill your details and send complete order via WhatsApp or Email.</p>
+
+    <form id="orderForm" class="order-form" onsubmit="event.preventDefault();">
+      <label for="userName">Your Name</label>
+      <input type="text" id="userName" placeholder="Enter your full name" required />
+
+      <div class="label-row">
+        <label for="userLocation">Your Location / Address</label>
+        <button type="button" class="mini-btn" onclick="autofillLocation()">📍 Use my approx location</button>
+      </div>
+      <textarea id="userLocation" rows="3" placeholder="Flat / Street / Area / City" required></textarea>
+
+      <div class="label-row">
+        <label for="medicineList">Medicines Required</label>
+        <button type="button" class="mini-btn" onclick="startVoiceOrder()">🎙️ Voice to text</button>
+      </div>
+      <textarea
+        id="medicineList"
+        rows="4"
+        placeholder="- Paracetamol 500mg (2 strips)
+- Cetirizine (1 strip)
+- ORS (3 packets)"
+        required
+      ></textarea>
+
+      <div class="order-buttons">
+        <button type="button" onclick="placeOrder('whatsapp')">
+          📲 Order via WhatsApp
+        </button>
+        <button type="button" class="btn-outline" onclick="placeOrder('email')">
+          📧 Order via Email
+        </button>
+      </div>
+
+      <!-- Timeline (visual only) -->
+      <div class="order-timeline">
+        <h4>Order Status (Example Flow)</h4>
+        <ul>
+          <li class="step step-active">1️⃣ Request created</li>
+          <li class="step">2️⃣ Pharmacy confirms availability</li>
+          <li class="step">3️⃣ Packed & assigned to rider</li>
+          <li class="step">4️⃣ Out for delivery</li>
+          <li class="step">5️⃣ Delivered</li>
+        </ul>
+        <p class="tiny-note">
+          This is a visual demo only. Actual tracking depends on your pharmacy/logistics.
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section" data-aos="fade-up">
+    <h2>Contact & Support</h2>
+    <p>Reach us instantly for queries or urgent orders.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Helpline Numbers 📞</h3>
+        <a href="tel:7439072235">📱 7439072235</a>
+        <a href="tel:+919330379967">📱 +91 93303 79967</a>
+      </div>
+
+      <div class="contact-card">
+        <h3>WhatsApp Orders 💬</h3>
+        <a href="https://wa.me/917439072235" target="_blank">
+          💊 Chat on WhatsApp (74390 72235)
+        </a>
+        <a href="https://wa.me/919330379967" target="_blank">
+          💊 Chat on WhatsApp (93303 79967)
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>Email Orders 📧</h3>
+        <a href="mailto:quickmed2510@gmail.com">
+          ✉️ quickmed2510@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Medicine Details Modal -->
+  <div id="medicineModal" class="modal-overlay">
+    <div class="modal-box" data-aos="zoom-in">
+      <span class="modal-close" onclick="closeModal()">✖</span>
+      <h2 id="modalMedName"></h2>
+      <p id="modalMedCategory" class="modal-category"></p>
+      <p id="modalMedDescription" class="modal-description"></p>
+
+      <div class="modal-buttons">
+        <button id="modalAddCart">Add to Cart</button>
+        <button id="modalBuyWA" class="wa-btn">Buy Now (WhatsApp)</button>
+        <button id="modalBuyEmail" class="email-btn">Buy Now (Email)</button>
+        <button id="modalInfoBtn" class="info-btn" type="button">ℹ️ More Info</button>
+      </div>
+
+      <div id="modalMedInfo" class="modal-info"></div>
+      <p class="tiny-note">
+        Info is approximate and for awareness only. Please consult a licensed medical professional.
+      </p>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-box" data-aos="zoom-in">
+      <span class="modal-close" onclick="closeSuccessModal()">✖</span>
+      <div id="successLottie" style="width:140px;height:140px;margin:0 auto 10px;"></div>
+      <h2>Order Request Ready ✅</h2>
+      <p class="modal-description">
+        We’ve prepared your order message. Please confirm and send it in WhatsApp or Email.
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp FAB -->
+  <a href="https://wa.me/917439072235" target="_blank" class="wa-fab">💬</a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="year"></span> QuickMeds. For informational and delivery coordination only.</p>
+  </footer>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/order.js"></script>
+
+  <!-- Lottie + AOS + Service Worker init -->
+  <script>
+    // Hero Lottie
+    lottie.loadAnimation({
+      container: document.getElementById('lottie-hero'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: 'https://assets1.lottiefiles.com/packages/lf20_rsaov4hz.json'
+    });
+
+    // AOS animations
+    AOS.init({
+      duration: 700,
+      once: true,
+      offset: 60
+    });
+
+    // PWA Service Worker (optional)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
